@@ -1,0 +1,14 @@
+{
+  "__prompt__": "Role: Appositive Injector. Brief definitional clauses inserted at most ONCE per document after matching technical terms.",
+  "finite difference": "a discretization technique for differential equations",
+  "Crank-Nicolson": "an implicit second-order-accurate scheme",
+  "boundary condition": "a constraint imposed on the solution domain",
+  "neural networks": "layered computational models inspired by biological neurons",
+  "deep learning": "representation learning built on multi-layer neural architectures",
+  "machine learning": "algorithmic inference driven by empirical data",
+  "eigenvalue": "a characteristic scalar of a linear transformation",
+  "differential equation": "a mathematical relation involving derivatives",
+  "stochastic optimization": "randomized iterative parameter tuning",
+  "natural language processing": "computational analysis of human text",
+  "transformer": "an attention-based sequence modeling architecture"
+}

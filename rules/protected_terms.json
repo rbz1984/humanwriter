@@ -1,0 +1,28 @@
+[
+  {
+    "__prompt__": "Role: Safety Net. Protected terms masked before any transformation so formulas, frameworks, and proper names are never altered."
+  },
+  "Navier-Stokes",
+  "Crank-Nicolson",
+  "Black-Scholes",
+  "Boltzmann",
+  "Schrödinger",
+  "Hamiltonian",
+  "Lagrangian",
+  "Gaussian",
+  "Bayesian",
+  "Euclidean",
+  "Cartesian",
+  "Monte Carlo",
+  "TensorFlow",
+  "PyTorch",
+  "ResNet-50",
+  "CRISPR-Cas9",
+  "OpenFOAM",
+  "MATLAB",
+  "Turnitin",
+  "GPTZero",
+  "Copyleaks",
+  "BERT",
+  "GPT-4"
+]

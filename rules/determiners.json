@@ -1,0 +1,13 @@
+{
+  "__prompt__": "Role: Determiner Variator. High-frequency determiner swaps that break multiple overlapping k-grams with zero meaning drift.",
+  "several": ["numerous", "multiple", "a number of"],
+  "many": ["numerous", "myriad", "a wide set of"],
+  "some": ["certain", "particular", "select"],
+  "few": ["a limited number of", "sparse", "a handful of"],
+  "most": ["the majority of", "the greater part of"],
+  "each": ["every", "any given", "each respective"],
+  "every": ["each", "any given", "all"],
+  "such": ["these", "the given", "the specified"],
+  "other": ["alternative", "additional", "further"],
+  "another": ["an additional", "a further", "one more"]
+}

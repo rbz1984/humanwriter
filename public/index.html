@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Humanizer — Deterministic Pattern Disruptor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Local Humanizer</div>
+        <div class="brand-sub">Zero-LLM · Deterministic · 100% Offline</div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <span class="pill status-pill" id="engineStatus">
+        <span class="dot"></span>
+        Connecting...
+      </span>
+      <span class="pill rules-pill" id="rulesBadge">Loading rules</span>
+      <button class="icon-btn" id="themeToggle" title="Toggle Light / Dark theme" aria-label="Toggle theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Preset & Sample Bar -->
+    <section class="toolbar">
+      <div class="toolbar-group">
+        <span class="toolbar-label">Profile:</span>
+        <button class="chip active" data-preset="balanced">Balanced</button>
+        <button class="chip" data-preset="zero">Zero-Expansion (0 Words)</button>
+        <button class="chip" data-preset="aggressive">Max Disruption</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="toolbar-label">Samples:</span>
+        <button class="chip ghost" data-sample="academic">Academic</button>
+        <button class="chip ghost" data-sample="essay">Essay</button>
+        <button class="chip ghost" data-sample="latex">LaTeX + Math</button>
+      </div>
+    </section>
+
+    <!-- Dual Pane Workspace -->
+    <section class="workspace">
+      <div class="pane">
+        <div class="pane-head">
+          <div class="pane-title">Original Input</div>
+          <div class="pane-actions">
+            <label class="mini-btn" for="fileInput" title="Upload .txt, .md, or .tex">Upload</label>
+            <input type="file" id="fileInput" accept=".txt,.md,.tex,.py" hidden />
+            <button class="mini-btn" id="clearBtn">Clear</button>
+          </div>
+        </div>
+        <textarea
+          id="inputText"
+          class="editor"
+          placeholder="Paste AI-generated or high-similarity text here..."
+          spellcheck="true"
+        ></textarea>
+        <div class="pane-foot">
+          <span id="inputStats">0 words · 0 sentences</span>
+          <span id="clicheBadge" class="cliche-badge hidden">0 AI clichés</span>
+        </div>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head">
+          <div class="pane-title">
+            Humanized Output
+            <span class="latency-tag hidden" id="latencyTag">0 ms</span>
+          </div>
+          <div class="pane-actions">
+            <div class="segmented" role="tablist">
+              <button class="seg-btn active" data-view="clean">Clean</button>
+              <button class="seg-btn" data-view="diff">Diff</button>
+            </div>
+            <button class="mini-btn" id="copyBtn">Copy</button>
+            <button class="mini-btn" id="downloadBtn">Download</button>
+          </div>
+        </div>
+        <div id="outputCleanWrap" class="output-wrap">
+          <textarea
+            id="outputText"
+            class="editor"
+            readonly
+            placeholder="Your processed text will appear here..."
+          ></textarea>
+        </div>
+        <div id="outputDiff" class="editor diff-view hidden" aria-live="polite"></div>
+        <div class="pane-foot">
+          <span id="outputStats">0 words · 0 edits</span>
+          <span id="deltaBadge" class="delta-badge">Δ 0 words</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Bar -->
+    <section class="controls-card">
+      <div class="controls-main">
+        <div class="control-item slider-item">
+          <div class="control-top">
+            <label for="intensity">Intensity</label>
+            <strong id="intensityVal">75%</strong>
+          </div>
+          <input type="range" id="intensity" min="10" max="100" step="5" value="75" />
+        </div>
+
+        <div class="control-item slider-item">
+          <div class="control-top">
+            <label for="alignment">Synonym Alignment</label>
+            <strong id="alignmentVal">0.85</strong>
+          </div>
+          <input type="range" id="alignment" min="0.50" max="1.00" step="0.05" value="0.85" />
+        </div>
+
+        <div class="control-item">
+          <label for="styleSelect">Style</label>
+          <select id="styleSelect">
+            <option value="academic">Academic</option>
+            <option value="conversational">Conversational</option>
+            <option value="technical">Technical</option>
+            <option value="casual">Casual</option>
+          </select>
+        </div>
+
+        <div class="control-item seed-item">
+          <label for="seedInput">Seed</label>
+          <input type="number" id="seedInput" placeholder="Random" />
+        </div>
+
+        <div class="control-item terms-item">
+          <label for="protectedTerms">Protected Terms (comma-separated)</label>
+          <input type="text" id="protectedTerms" placeholder="PyTorch, ResNet-50, CRISPR-Cas9" />
+        </div>
+
+        <button class="primary-btn" id="humanizeBtn">
+          <span>Humanize Text</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Collapsible Advanced Stage Toggles -->
+      <details class="advanced-panel">
+        <summary>Advanced Stage Toggles &amp; API Snippet</summary>
+        <div class="toggles-grid">
+          <label class="toggle-card"><input type="checkbox" id="t_phrase" checked /><span><strong>Phrase Rewrites</strong><small>Breaks 4–5 k-grams</small></span></label>
+          <label class="toggle-card"><input type="checkbox" id="t_synonyms" checked /><span><strong>Synonym Swapping</strong><small>0 net words (1:1)</small></span></label>
+          <label class="toggle-card"><input type="checkbox" id="t_determiners" checked /><span><strong>Determiner Cycles</strong><small>0 net words</small></span></label>
+          <label class="toggle-card"><input type="checkbox" id="t_discourse" checked /><span><strong>Discourse Rotation</strong><small>PDTB anti-repeat</small></span></label>
+          <label class="toggle-card"><input type="checkbox" id="t_reorder" checked /><span><strong>Clause Reordering</strong><small>0 net words</small></span></label>
+          <label class="toggle-card"><input type="checkbox" id="t_voice" checked /><span><strong>Voice Transform</strong><small>Active → Passive</small></span></label>
+          <label class="toggle-card"><input type="checkbox" id="t_ngram" checked /><span><strong>5-Gram Audit</strong><small>Tracks overlap %</small></span></label>
+          <label class="toggle-card"><input type="checkbox" id="t_randAlign" /><span><strong>Random Alignment</strong><small>Human variance</small></span></label>
+          <label class="toggle-card expand"><input type="checkbox" id="t_hedge" /><span><strong>Hedge Injection</strong><small>+words (entropy)</small></span></label>
+          <label class="toggle-card expand"><input type="checkbox" id="t_transition" /><span><strong>Transition Injection</strong><small>+words (flow)</small></span></label>
+          <label class="toggle-card expand"><input type="checkbox" id="t_appositive" /><span><strong>Appositive Insertion</strong><small>+words (once/doc)</small></span></label>
+          <label class="toggle-card expand"><input type="checkbox" id="t_fusion" /><span><strong>Sentence Fusion</strong><small>+words (burstiness)</small></span></label>
+        </div>
+
+        <div class="api-box">
+          <div class="api-box-head">
+            <span>Equivalent Local API Request (<code>POST /v1/humanize</code>)</span>
+            <button class="mini-btn" id="copyCurlBtn">Copy cURL</button>
+          </div>
+          <pre id="curlPreview"></pre>
+        </div>
+      </details>
+    </section>
+
+    <!-- Metrics Dashboard -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">ZipPy Entropy Score</div>
+        <div class="metric-value">
+          <span id="entropyBefore">—</span>
+          <span class="arrow">→</span>
+          <span id="entropyAfter" class="accent">—</span>
+        </div>
+        <div class="metric-sub">zlib compression unpredictability (0–100)</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Sentence Burstiness</div>
+        <div class="metric-value">
+          <span id="burstBefore">—</span>
+          <span class="arrow">→</span>
+          <span id="burstAfter" class="accent">—</span>
+        </div>
+        <div class="metric-sub">Word-length std. deviation across sentences</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Surviving 5-Gram Overlap</div>
+        <div class="metric-value">
+          <span id="ngramPct">—</span>
+        </div>
+        <div class="progress"><div class="progress-bar" id="ngramBar" style="width: 0%"></div></div>
+        <div class="metric-sub" id="ngramSub">Run Humanize to audit k-gram chains</div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-label">Modifications Applied</div>
+        <div class="metric-value">
+          <span id="totalEdits">—</span>
+        </div>
+        <div class="metric-sub" id="stagesSub">Effective rate: —</div>
+      </div>
+    </section>
+
+    <!-- Detailed Change Log -->
+    <section class="log-card hidden" id="logCard">
+      <div class="pane-head">
+        <div class="pane-title">Transformation Telemetry</div>
+        <div class="stage-pills" id="stagePills"></div>
+      </div>
+      <div class="changes-list" id="changesList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

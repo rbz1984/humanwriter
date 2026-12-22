@@ -1,0 +1,9 @@
+{
+  "__prompt__": "Role: Transition Injector. Categorized academic transitions used only when word-expansion stages are enabled.",
+  "addition": ["In addition", "Equally important", "Beyond this", "Also of note"],
+  "contrast": ["In contrast", "By comparison", "Conversely", "Even so"],
+  "cause": ["As a result", "Consequently", "Accordingly", "For this reason"],
+  "clarification": ["Specifically", "Put differently", "In other words", "More precisely"],
+  "sequence": ["Subsequently", "Following this", "Thereafter", "In turn"],
+  "emphasis": ["Indeed", "In fact", "Notably", "Crucially"]
+}

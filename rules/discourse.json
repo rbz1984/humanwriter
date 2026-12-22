@@ -1,0 +1,20 @@
+{
+  "__prompt__": "Role: Discourse Rotator (PDTB 2.0). Rotate overused AI transition markers so the same replacement is never reused twice in a single document.",
+  "However": ["Nevertheless", "Nonetheless", "On the other hand", "That said", "Even so"],
+  "Therefore": ["Consequently", "Hence", "As a result", "Accordingly", "It follows that"],
+  "Moreover": ["Furthermore", "In addition", "Additionally", "What is more", "Beyond this"],
+  "Furthermore": ["Additionally", "In addition", "Also", "Equally important", "Beyond this"],
+  "Additionally": ["Also", "In addition", "Besides", "By the same token", "Further"],
+  "Although": ["Even though", "While", "Notwithstanding", "Granted that", "Though"],
+  "Thus": ["Hence", "Accordingly", "As such", "In turn", "By this means"],
+  "Indeed": ["In fact", "Certainly", "To be sure", "As a matter of fact"],
+  "Similarly": ["Likewise", "Comparably", "Along these lines", "In a similar vein"],
+  "Specifically": ["In particular", "More precisely", "Namely", "To be exact"],
+  "Notably": ["Remarkably", "Significantly", "Importantly", "Strikingly"],
+  "Meanwhile": ["Concurrently", "At the same time", "Simultaneously", "In the interim"],
+  "Conversely": ["On the contrary", "In contrast", "By contrast", "Alternatively"],
+  "Ultimately": ["In the end", "In the final analysis", "When all is considered"],
+  "Evidently": ["Apparently", "As it turns out", "It appears that", "Seemingly"],
+  "Essentially": ["Fundamentally", "At its core", "In essence", "Primarily"],
+  "Typically": ["Generally", "Ordinarily", "As a rule", "In most cases"]
+}
