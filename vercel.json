@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "outputDirectory": "public",
+  "functions": {
+    "api/v1/*.js": {
+      "includeFiles": "rules/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/v1/health", "destination": "/api/v1/health" },
+    { "source": "/v1/rules", "destination": "/api/v1/rules" },
+    { "source": "/v1/analyze", "destination": "/api/v1/analyze" },
+    { "source": "/v1/humanize", "destination": "/api/v1/humanize" }
+  ]
+}

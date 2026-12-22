@@ -194,8 +194,9 @@ function updateCurlPreview() {
     ...payload,
     text: payload.text.length > 80 ? payload.text.slice(0, 80) + '...' : payload.text,
   };
+  const apiBase = window.location.origin.startsWith('http') ? window.location.origin : 'http://127.0.0.1:3000';
   els.curlPreview.textContent =
-    `curl -X POST http://127.0.0.1:3000/v1/humanize \\\n` +
+    `curl -X POST ${apiBase}/v1/humanize \\\n` +
     `  -H "Content-Type: application/json" \\\n` +
     `  -d '${JSON.stringify(preview, null, 2)}'`;
 }
